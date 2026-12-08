@@ -68,7 +68,9 @@ def decide(c):
         if s['ef'] > s['es'] and ret > ENTRY_RET and p >= max(cl[-LOOK:]) * 0.998:
             s['pend'] = 'buy'
             return BUY
-    if not traded[0] and step >= QUALIFY_AT and held_n == 0 and a == 'ETH':
+    # Qualifying round trip on whichever asset line comes first (not only ETH, which may lack a candle),
+    # leaving enough steps for the buy and the sell to fill before the window ends.
+    if not traded[0] and QUALIFY_AT <= step < QUALIFY_AT + 30 and held_n == 0:
         s['pend'] = 'buy'
         s['forced'] = True
         return BUY
